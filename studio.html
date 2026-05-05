@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>STUDIO | ANTI FILMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#ffe7e3",
+                        "on-primary-fixed": "#1a1c1c",
+                        "surface": "#131313",
+                        "background": "#131313",
+                        "on-tertiary-container": "#7f6000",
+                        "tertiary-fixed": "#ffdf9a",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#d7040f",
+                        "on-secondary": "#690003",
+                        "secondary-fixed-dim": "#ffb4aa",
+                        "on-tertiary-fixed": "#251a00",
+                        "on-tertiary-fixed-variant": "#5a4300",
+                        "surface-container": "#201f1f",
+                        "on-primary-fixed-variant": "#454747",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary-fixed-variant": "#930006",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "surface-bright": "#393939",
+                        "inverse-primary": "#5d5f5f",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#410001",
+                        "primary-container": "#e2e2e2",
+                        "on-tertiary": "#3f2e00",
+                        "secondary": "#ffb4aa",
+                        "on-surface-variant": "#c4c7c8",
+                        "tertiary": "#ffffff",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#ebc15f",
+                        "on-primary": "#2f3131",
+                        "error": "#ffb4ab",
+                        "on-background": "#e5e2e1",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-container": "#ffdf9a",
+                        "on-error": "#690005",
+                        "outline": "#8e9192",
+                        "secondary-fixed": "#ffdad5",
+                        "on-surface": "#e5e2e1",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed": "#e2e2e2",
+                        "surface-dim": "#131313",
+                        "surface-variant": "#353534",
+                        "surface-tint": "#c6c6c7",
+                        "outline-variant": "#444748",
+                        "on-primary-container": "#636565",
+                        "primary": "#ffffff",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-lowest": "#0e0e0e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-padding": "160px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "margin-side": "64px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["120px", {"lineHeight": "100px", "letterSpacing": "-0.04em", "fontWeight": "900"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-lg": ["20px", {"lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-md": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg": ["80px", {"lineHeight": "80px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .line-clamp-custom {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        #custom-cursor.hovering { transform: translate(-50%, -50%) scale(2.5); background-color: #ffffff; mix-blend-mode: difference; }
+        #custom-cursor.nav-hovering { transform: translate(-50%, -50%) scale(6); background-color: #d7040f; mix-blend-mode: normal; opacity: 0.15; }
+        #cursor-trail.hovering { transform: translate(-50%, -50%) scale(1.5); border-color: #ffffff; border-width: 1px; }
+        #cursor-trail.nav-hovering { transform: translate(-50%, -50%) scale(2); border-color: #d7040f; border-width: 2px; }
+        body { cursor: none !important; }
+        a, button, [role='button'] { cursor: none !important; }
+        .glass-header {
+            background: rgba(22, 22, 22, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Floating TopNavBar -->
+<header class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-48px)] max-w-[1440px]">
+<nav class="glass-header rounded-full px-8 py-4 flex justify-between items-center">
+<a class="text-xl font-black text-white tracking-tighter uppercase" href="index.html">ANTI FILMS</a>
+<div class="hidden md:flex gap-10">
+<a class="nav-link font-inter font-black uppercase tracking-tighter text-xs text-white/70 hover:text-white transition-all duration-300 scale-100 active:scale-95" href="index.html">DIRECTORS</a>
+<a class="nav-link font-inter font-black uppercase tracking-tighter text-xs text-white/70 hover:text-white transition-all duration-300 scale-100 active:scale-95" href="work.html">WORK</a>
+<a class="nav-link font-inter font-black uppercase tracking-tighter text-xs text-red-600 line-through scale-100 active:scale-95" href="studio.html">STUDIO</a>
+<a class="nav-link font-inter font-black uppercase tracking-tighter text-xs text-white/70 hover:text-white transition-all duration-300 scale-100 active:scale-95" href="contact.html">CONTACT</a>
+</div>
+<button class="bg-white text-black font-label-caps px-5 py-2 text-[10px] uppercase hover:bg-secondary-container hover:text-white transition-all duration-300 rounded-full">
+            START A PROJECT
+        </button>
+</nav>
+</header>
+<main class="pt-[180px]">
+<!-- Hero Section -->
+<section class="px-margin-side mb-section-padding">
+<div class="max-w-container-max mx-auto">
+<span class="font-label-caps text-label-caps text-secondary-container mb-8 block">EST. 2014 / LONDON — NYC</span>
+<h1 class="font-display-xl text-display-xl uppercase max-w-5xl mb-16">
+                WE ARE THE <span class="text-secondary-container">ANTI-ESTABLISHMENT</span> IN LUXURY CINEMA.
+            </h1>
+<div class="grid grid-cols-12 gap-gutter border-t border-white/10 pt-16">
+<div class="col-span-12 md:col-span-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-4">THE PHILOSOPHY</p>
+</div>
+<div class="col-span-12 md:col-span-8">
+<p class="font-body-lg text-body-lg max-w-2xl text-on-surface">
+                        At ANTI FILMS, we reject the polished mundanity of traditional advertising. We believe in the friction of the real world—the shadows, the imperfections, and the raw visual narrative that demands attention. Our studio is built for brands that are unafraid to be provocative.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Visual Anchor Section -->
+<section class="px-margin-side mb-section-padding">
+<div class="max-w-container-max mx-auto grid grid-cols-12 gap-gutter h-[800px]">
+<div class="col-span-12 md:col-span-7 relative overflow-hidden bg-surface-container">
+<img alt="Cinematic workspace" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida/ADBb0ugWjh3O2Ow68DzxH_x_fOx8kn01Cf_r5--icebq77SHDP23qroNQuP9VdQPDwnwHcs8yA5EyefbC5OIVGsWbu5gkQO5U06BqZXJ-EKDln3rttYfVD6JEV1El_9XkiowgO_jHBdTAw-zbREf3qhPUNMkgNA1QDPiPHOlxWHEZDYFYx9kx5CU10m5eufa0dtpC-jX_QSXJJvAXZ9xH6BdopfHNcP60n6Ir4daHVCk36Y6q99OlYMZCZakNDN5GnwUyoq90ngV8TP4fA"/>
+<div class="absolute bottom-0 left-0 p-12 bg-gradient-to-t from-background to-transparent w-full">
+<h3 class="font-headline-md text-headline-md uppercase text-white">THE LAB</h3>
+<p class="font-label-caps text-label-caps text-secondary-container">POST-PRODUCTION &amp; COLOR GRADING</p>
+</div>
+</div>
+<div class="col-span-12 md:col-span-5 flex flex-col gap-gutter">
+<div class="flex-1 bg-surface-container p-12 border border-white/10 flex flex-col justify-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-4">01. CAPABILITIES</span>
+<h4 class="font-headline-md text-headline-md uppercase mb-6 leading-none">NARRATIVE<br/>DIRECTION</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Crafting stories that transcend the screen and embed into the cultural consciousness.</p>
+</div>
+<div class="flex-1 bg-secondary-container p-12 flex flex-col justify-end">
+<span class="font-label-caps text-label-caps text-on-secondary-container block mb-4 text-white">02. VISION</span>
+<h4 class="font-headline-md text-headline-md uppercase mb-6 leading-none text-white">CINEMATIC<br/>INTEGRITY</h4>
+<p class="font-body-md text-body-md text-white/80">Maintaining the highest technical standards in 35mm and 65mm motion picture acquisition.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="px-margin-side mb-section-padding bg-surface-container-low py-24">
+<div class="max-w-container-max mx-auto">
+<h2 class="font-display-lg text-display-lg uppercase mb-24 border-b border-white/10 pb-12">SERVICES</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+<div class="flex flex-col gap-8">
+<span class="material-symbols-outlined text-4xl text-secondary-container">videocam</span>
+<h5 class="font-headline-md text-2xl uppercase font-extrabold tracking-tight">PRODUCTION</h5>
+<ul class="font-body-md text-on-surface-variant space-y-4">
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-red-600"></span>Creative Concepting</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-red-600"></span>Full-Scale Global Shoots</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-red-600"></span>High-End Talent Casting</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-red-600"></span>Location Scouting</li>
+</ul>
+</div>
+<div class="flex flex-col gap-8">
+<span class="material-symbols-outlined text-4xl text-secondary-container">movie_edit</span>
+<h5 class="font-headline-md text-2xl uppercase font-extrabold tracking-tight">POST-PRODUCTION</h5>
+<ul class="font-body-md text-on-surface-variant space-y-4">
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-red-600"></span>Cinematic Editorial</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-red-600"></span>Bespoke Color Grading</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-red-600"></span>Visual Effects (VFX)</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-red-600"></span>Mastering &amp; Delivery</li>
+</ul>
+</div>
+<div class="flex flex-col gap-8">
+<span class="material-symbols-outlined text-4xl text-secondary-container">spatial_audio_off</span>
+<h5 class="font-headline-md text-2xl uppercase font-extrabold tracking-tight">SOUND DESIGN</h5>
+<ul class="font-body-md text-on-surface-variant space-y-4">
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-red-600"></span>Original Composition</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-red-600"></span>Atmospheric Soundscapes</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-red-600"></span>Immersive Audio Mixing</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-red-600"></span>Voice Direction</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Quote Section -->
+<section class="px-margin-side mb-section-padding">
+<div class="max-w-container-max mx-auto text-center border-y border-white/10 py-32">
+<p class="font-display-lg text-display-lg uppercase italic tracking-tighter opacity-10 leading-[0.8] mb-[-40px]">UNCOMPROMISING</p>
+<blockquote class="font-headline-md text-headline-md max-w-4xl mx-auto uppercase relative z-10">
+                "WE ARE NOT INTERESTED IN CONTENT. WE ARE INTERESTED IN CINEMA."
+            </blockquote>
+<p class="font-label-caps text-label-caps text-secondary-container mt-12">— ERIK VANCE, FOUNDING PARTNER</p>
+</div>
+</section>
+<!-- Contact CTA -->
+<section class="px-margin-side mb-section-padding">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-end gap-12">
+<div class="max-w-2xl">
+<h2 class="font-display-lg text-display-lg uppercase mb-8">WORK WITH US</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">We are always looking for visionary brands and artists to collaborate with. Let's create something that lasts.</p>
+</div>
+<div class="pb-4">
+<a class="group flex items-center gap-4 border-b-2 border-secondary-container pb-2" href="mailto:hello@antifilms.com">
+<span class="font-headline-md text-2xl uppercase tracking-widest group-hover:pr-4 transition-all duration-300">GET IN TOUCH</span>
+<span class="material-symbols-outlined group-hover:translate-x-2 transition-transform duration-300">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#161616] border-t border-white/10">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-16 mt-[160px] gap-8 max-w-[1440px] mx-auto">
+<div class="text-white font-black uppercase text-xl">ANTI FILMS</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-inter text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500 hover:text-red-600 transition-colors duration-200" href="#">VIMEO</a>
+<a class="font-inter text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500 hover:text-red-600 transition-colors duration-200" href="#">INSTAGRAM</a>
+<a class="font-inter text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500 hover:text-red-600 transition-colors duration-200" href="#">LINKEDIN</a>
+<a class="font-inter text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500 hover:text-red-600 transition-colors duration-200" href="#">PRIVACY</a>
+</div>
+<p class="font-inter text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500">© 2024 ANTI FILMS. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+<div class="fixed top-0 left-0 w-6 h-6 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference transition-transform duration-300 ease-out -translate-x-1/2 -translate-y-1/2" id="custom-cursor"></div>
+<div class="fixed top-0 left-0 w-10 h-10 border border-white/30 rounded-full pointer-events-none z-[9998] transition-all duration-500 ease-out -translate-x-1/2 -translate-y-1/2" id="cursor-trail"></div>
+<script>
+const cursor = document.getElementById('custom-cursor');
+const trail = document.getElementById('cursor-trail');
+
+let mouseX = 0, mouseY = 0;
+let cursorX = 0, cursorY = 0;
+let trailX = 0, trailY = 0;
+
+document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+function animate() {
+    cursorX += (mouseX - cursorX) * 0.2;
+    cursorY += (mouseY - cursorY) * 0.2;
+    cursor.style.left = cursorX + 'px';
+    cursor.style.top = cursorY + 'px';
+
+    trailX += (mouseX - trailX) * 0.1;
+    trailY += (mouseY - trailY) * 0.1;
+    trail.style.left = trailX + 'px';
+    trail.style.top = trailY + 'px';
+
+    requestAnimationFrame(animate);
+}
+animate();
+
+const interactiveElements = document.querySelectorAll('a, button, .bg-surface-container, .bg-secondary-container');
+const navLinks = document.querySelectorAll('.nav-link');
+
+interactiveElements.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+        cursor.classList.add('hovering');
+        trail.classList.add('hovering');
+    });
+    el.addEventListener('mouseleave', () => {
+        cursor.classList.remove('hovering');
+        trail.classList.remove('hovering');
+    });
+});
+
+navLinks.forEach(link => {
+    link.addEventListener('mouseenter', () => {
+        cursor.classList.add('nav-hovering');
+        trail.classList.add('nav-hovering');
+    });
+    link.addEventListener('mouseleave', () => {
+        cursor.classList.remove('nav-hovering');
+        trail.classList.remove('nav-hovering');
+    });
+});
+</script>
+</body></html>
